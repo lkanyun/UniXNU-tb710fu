@@ -73,6 +73,11 @@ jobs:
           brew install lld@20 mtools dtc
           echo "$(brew --prefix llvm@20)/bin" >> "$GITHUB_PATH"
           echo "$(brew --prefix lld@20)/bin" >> "$GITHUB_PATH"
+          llvm_prefix="$(brew --prefix llvm)"
+          if [ ! -e "$llvm_prefix" ]; then
+            ln -s "$(brew --prefix llvm@20)" "$llvm_prefix"
+          fi
+          "$llvm_prefix/bin/llvm-objcopy" --version
           if ! command -v unifdef >/dev/null; then
             brew install unifdef
             echo "$(brew --prefix unifdef)/bin" >> "$GITHUB_PATH"
